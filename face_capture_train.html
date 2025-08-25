@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Face Recognition Setup</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <style>
+    body {
+      background-image: url("https://thumbs.dreamstime.com/b/credit-plastic-card-pattern-background-vector-realistic-blue-banking-finance-currency-concept-electronic-shopping-95820871.jpg");
+      background-repeat: no-repeat;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 80px;
+    }
+    .overlay-card {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      margin: auto;
+      width: 60%;
+      border-radius: 15px;
+      color: white;
+    }
+    .btn-custom {
+      margin: 20px;
+      width: 260px;
+      height: 60px;
+      font-size: 18px;
+    }
+    @media (max-width: 768px) {
+      .overlay-card {
+        width: 90%;
+        padding: 20px;
+      }
+      .btn-custom {
+        width: 90%;
+      }
+    }
+  </style>
+
+</head>
+<body>
+  <div class="overlay-card">
+    <h2>Face Recognition Dataset & Training</h2>
+    <div style="width: 300px; margin: auto;">
+      <input type="number" id="user_id" placeholder="Enter User ID" class="form-control" required><br>
+      <button type="button" onclick="startCapture()" class="btn btn-primary btn-custom">📸 Capture Face Dataset</button><br>
+      <button onclick="startTraining()" class="btn btn-success btn-custom">🧠 Train Model</button><br>
+      <a href="/" class="btn btn-warning btn-custom">🔙 Navigate Back to Index</a>
+    </div>
+  </div>
+ 
+<script>
+  function startCapture() {
+    const userId = document.getElementById('user_id').value;
+    if (!userId) {
+      alert("Please enter a User ID.");
+      return;
+    }
+
+    fetch('/capture', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: `user_id=${encodeURIComponent(userId)}`
+    })
+    .then(response => response.text())
+    .then(data => {
+      alert("📸 Capture Result:\n" + data);
+    })
+    .catch(error => {
+      alert("❌ Error during capture:\n" + error);
+    });
+  }
+
+  function startTraining() {
+    fetch('/train', { method: 'POST' })
+      .then(response => response.text())
+      .then(data => alert("🧠 Training Result:\n" + data))
+      .catch(error => alert("❌ Error during training:\n" + error));
+  }
+</script>
+
+</body>
+</html>

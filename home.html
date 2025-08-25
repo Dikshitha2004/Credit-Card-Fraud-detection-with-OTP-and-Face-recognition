@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>credit card</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+<!---<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>--->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+  body{
+    background-image: url("https://thumbs.dreamstime.com/b/credit-plastic-card-pattern-background-vector-realistic-blue-banking-finance-currency-concept-electronic-shopping-95820871.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+  input{
+  width: 100%;
+  }
+  .overlay-card {
+        background-color: rgba(0, 0, 0, 0.6);
+        padding: 40px;
+        margin: auto;
+        width: 60%;
+        border-radius: 15px;
+        color: white;
+      }
+</style>
+</head>
+
+  <body>
+  <div class="container col-md-4 col-md-offset-4">
+    <div class="overlay-card">
+    <h2 class="text-center">Enter Transaction Amount</h2>
+    <form action="{{ url_for('predict') }}" method="POST">
+      <div class="form-group">
+        <label for="Amount">Amount ($)</label>
+        <input type="number" step="0.01" class="form-control" name="Amount" required>
+      </div>
+      <button type="submit" class="btn btn-success btn-block">Submit</button>
+    </form>
+    </div>
+  </div>
+</body>
+</html>
